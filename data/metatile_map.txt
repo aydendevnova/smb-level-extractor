@@ -1,0 +1,148 @@
+SUPER MARIO BROS — METATILE ID REFERENCE
+=======================================================
+
+Metatile ID = (page << 6) | index
+  Page (bits 7-6): selects palette group (0-3)
+  Index (bits 5-0): selects tile within the group
+
+Page 0 — Scenery / Background (palette 0)
+-------------------------------------------------------
+    0  blank_a              Empty sky
+    1  blank_b              Empty (alt pattern)
+    2  bush_a               Bush left
+    3  bush_b               Bush middle
+    4  bush_c               Bush right
+    5  hill_a               Hill top-left
+    6  hill_b               Hill top-right fill
+    7  hill_c               Hill peak
+    8  hill_d               Hill right slope
+    9  hill_e               Hill left fill
+   10  hill_f               Hill body fill
+   11  bridge_rope          Bridge rope
+   12  chain                Chain
+   13  tree_a               Tree top-left
+   14  tree_b               Tree top-mid
+   15  tree_c               Tree top-right
+   16  pipe_v_a             Vertical pipe top-left
+   17  pipe_v_b             Vertical pipe top-right
+   18  pipe_v_c             Vertical pipe body-left
+   19  pipe_v_d             Vertical pipe body-right
+   20  pipe_v_e             Vertical pipe shaft
+   21  pipe_v_f             Vertical pipe junction
+   22  plat_b_a             Balance platform left
+   23  plat_b_b             Balance platform middle
+   24  plat_b_c             Balance platform right
+   25  plat_a_a             Mushroom platform left
+   26  plat_a_b             Mushroom platform middle
+   27  plat_a_c             Mushroom platform right
+   28  pipe_h_a             Horizontal pipe entry top
+   29  pipe_h_b             Horizontal pipe body
+   30  pipe_h_c             Horizontal pipe entry bottom
+   31  pipe_h_d             Horizontal pipe end top
+   32  pipe_h_e             Horizontal pipe junction
+   33  pipe_h_f             Horizontal pipe end bottom
+   34  coral                Coral (underwater)
+   35  blank_d              Empty (erased block placeholder)
+   36  flag_ball            Flagpole ball
+   37  pole                 Flagpole shaft
+   38  climb_blank          Climbable blank (vine area)
+
+Page 1 — Structural / Interactive (palette 1)
+-------------------------------------------------------
+   64  pulley_a             Pulley rope
+   65  pulley_b             Pulley rope alt
+   66  pulley_c             Pulley wheel left
+   67  pulley_d             Pulley wheel right
+   68  pulley_e             Pulley blank
+   69  castle_a             Castle crenellation left
+   70  castle_b             Castle wall window top
+   71  castle_c             Castle wall solid
+   72  castle_d             Castle wall window bottom
+   73  castle_e             Castle crenellation right
+   74  castle_f             Castle door
+   75  castle_g             Castle dark window
+   76  plat_b               Platform underside fill
+   77  post                 Fence post
+   78  tree_trunk           Tree trunk
+   79  tree_a               Tree edge left
+   80  tree_b               Tree canopy fill
+   81  brick_a              Brick — PLAIN (overworld pattern, breakable)
+   82  brick_b              Brick — PLAIN (solid pattern, underground/castle)
+   83  brick_c              Brick — PLAIN (unnamed, same as brick_a)
+   84  floor_normal         Ground surface (overworld)
+   85  brick_d              Brick — contains VINE
+   86  brick_e              Brick — contains STAR
+   87  brick_f              Brick — contains MULTI-COIN
+   88  brick_g              Brick — contains 1-UP MUSHROOM
+   89  brick_h              Brick — contains VINE (alt)
+   90  brick_i              Brick — contains STAR (alt)
+   91  brick_j              Brick — contains MULTI-COIN (alt)
+   92  brick_k              Brick — contains 1-UP MUSHROOM (alt)
+   93  brick_l              Brick — reserved/unused
+   94  brick_m              Brick — reserved/unused
+   95  blank_b              Hidden COIN block (invisible until hit)
+   96  blank_c              Hidden 1-UP block (invisible until hit)
+   97  stair                Stair block
+   98  floor_castle         Castle floor
+   99  bridge_base          Bridge column
+  100  cannon_a             Bullet Bill cannon top
+  101  cannon_b             Bullet Bill cannon middle
+  102  cannon_c             Bullet Bill cannon base
+  103  spring_bg_a          Springboard background top
+  104  spring_bg_b          Springboard background bottom
+  105  floor_underwater     Underwater floor
+  106  spring_bg_c          Springboard background (variant)
+  107  pipe_water_a         Underwater pipe top
+  108  pipe_water_b         Underwater pipe bottom
+  109  flag_ball_1          Flagpole ball (page 1)
+
+Page 2 — Atmospheric (palette 2)
+-------------------------------------------------------
+  128  cloud_a              Cloud left
+  129  cloud_b              Cloud middle
+  130  cloud_c              Cloud right
+  131  cloud_d              Cloud bottom-left
+  132  cloud_e              Cloud bottom-middle
+  133  cloud_f              Cloud bottom-right
+  134  water_a              Water surface
+  135  water_b              Water body
+  136  cloud_small          Small cloud
+  137  bridge_castle        Castle drawbridge
+
+Page 3 — Special Objects (palette 3)
+-------------------------------------------------------
+  192  block_q_a            ? Block — contains COIN
+  193  block_q_b            ? Block — contains POWERUP (mushroom/fire flower)
+  194  coin_a               Coin (collectible, animation frame 1)
+  195  coin_b               Coin (collectible, animation frame 2)
+  196  block_invis          Used/empty block (after being hit)
+  197  axe                  Bowser's axe
+
+
+INTERACTIVE BLOCK CONTENTS
+=======================================================
+Visually identical bricks/blocks that contain different items.
+Contents determined at level-design time by the area parser.
+
+  ? Blocks:
+    192  block_q_a  → Coin
+    193  block_q_b  → Powerup (mushroom if small, fire flower if big)
+
+  Bricks with items:
+     85  brick_d    → Vine
+     86  brick_e    → Star
+     87  brick_f    → Multi-coin (repeated coins until timer expires)
+     88  brick_g    → 1-UP mushroom
+     89  brick_h    → Vine (alt)
+     90  brick_i    → Star (alt)
+     91  brick_j    → Multi-coin (alt)
+     92  brick_k    → 1-UP mushroom (alt)
+
+  Hidden blocks (invisible until hit from below):
+     95  blank_b    → Coin
+     96  blank_c    → 1-UP mushroom
+
+  Plain bricks (no item, breakable by big Mario):
+     81  brick_a    → Empty (overworld brick pattern)
+     82  brick_b    → Empty (solid brick pattern)
+     83  brick_c    → Empty (same graphics as brick_a)

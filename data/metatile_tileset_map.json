@@ -1,0 +1,256 @@
+{
+  "0": null,
+  "1": null,
+  "2": ["scenery", 0, 13],
+  "3": ["scenery", 1, 13],
+  "4": ["scenery", 2, 13],
+  "5": [
+    "scenery",
+    6,
+    11
+  ],
+  "6": ["scenery", 7, 11],
+  "7": ["scenery", 7, 10],
+  "8": ["scenery", 8, 11],
+  "9": ["scenery", 3, 11],
+  "10": ["scenery", 2, 11],
+  "11": [
+    "scenery",
+    2,
+    7
+  ],
+  "12": "chain",
+  "13": [
+    "scenery",
+    1,
+    6
+  ],
+  "14": [
+    "scenery",
+    0,
+    7
+  ],
+  "15": [
+    "scenery",
+    1,
+    7
+  ],
+  "16": ["scenery", 7, 5],
+  "17": ["scenery", 8, 5],
+  "18": ["scenery", 7, 5],
+  "19": ["scenery", 8, 5],
+  "20": ["scenery", 7, 6],
+  "21": ["scenery", 8, 6],
+  "22": [
+    "scenery",
+    0,
+    5
+  ],
+  "23": [
+    "scenery",
+    2,
+    5
+  ],
+  "24": [
+    "scenery",
+    3,
+    5
+  ],
+  "25": [
+    "scenery",
+    4,
+    5
+  ],
+  "26": [
+    "scenery",
+    5,
+    5
+  ],
+  "27": [
+    "scenery",
+    6,
+    5
+  ],
+  "28": [
+    "scenery",
+    5,
+    7
+  ],
+  "29": [
+    "scenery",
+    6,
+    7
+  ],
+  "30": ["scenery", 7, 7],
+  "31": ["scenery", 5, 8],
+  "32": ["scenery", 6, 8],
+  "33": ["scenery", 7, 8],
+  "34": [
+    "scenery",
+    4,
+    7
+  ],
+  "35": null,
+  "36": ["scenery", 3, 8],
+  "37": ["scenery", 2, 8],
+  "38": null,
+  "64": ["background", 3, 3],
+  "65": ["background", 2, 2],
+  "66": ["background", 1, 2],
+  "67": ["background", 3, 2],
+  "68": null,
+  "69": [
+    "background",
+    4,
+    0
+  ],
+  "70": [
+    "background",
+    3,
+    1
+  ],
+  "71": [
+    "background",
+    2,
+    0
+  ],
+  "72": [
+    "background",
+    5,
+    1
+  ],
+  "73": [
+    "background",
+    5,
+    0
+  ],
+  "74": [
+    "background",
+    6,
+    0
+  ],
+  "75": ["background", 6, 1],
+  "76": [
+    "background",
+    1,
+    1
+  ],
+  "77": [
+    "background",
+    2,
+    3
+  ],
+  "78": [
+    "background",
+    1,
+    3
+  ],
+  "79": [
+    "background",
+    4,
+    2
+  ],
+  "80": [
+    "background",
+    4,
+    3
+  ],
+  "81": {"scene": "brick_bg", "props": {"contents": "empty"}},
+  "82": {"scene": "brick_bg", "props": {"contents": "empty"}},
+  "83": {"scene": "brick_bg", "props": {"contents": "empty"}},
+  "84": [
+    "background",
+    0,
+    0
+  ],
+  "85": {"scene": "brick_bg", "props": {"contents": "vine"}},
+  "86": {"scene": "brick_bg", "props": {"contents": "star"}},
+  "87": {"scene": "brick_bg", "props": {"contents": "multi_coin"}},
+  "88": {"scene": "brick_bg", "props": {"contents": "one_up"}},
+  "89": {"scene": "brick_bg", "props": {"contents": "vine"}},
+  "90": {"scene": "brick_bg", "props": {"contents": "star"}},
+  "91": {"scene": "brick_bg", "props": {"contents": "multi_coin"}},
+  "92": {"scene": "brick_bg", "props": {"contents": "one_up"}},
+  "93": {"scene": "brick_bg", "props": {"contents": "empty"}},
+  "94": {"scene": "brick_bg", "props": {"contents": "empty"}},
+  "95": {"scene": "brick_bg", "props": {"contents": "invisible_coin"}},
+  "96": {"scene": "brick_bg", "props": {"contents": "invisible_one_up"}},
+  "97": [
+    "background",
+    0,
+    1
+  ],
+  "98": [
+    "background",
+    0,
+    3
+  ],
+  "99": null,
+  "100": "cannon_top",
+  "101": "cannon_mid",
+  "102": "cannon_base",
+  "103": null,
+  "104": null,
+  "105": [
+    "background",
+    0,
+    2
+  ],
+  "106": null,
+  "107": null,
+  "108": null,
+  "109": null,
+  "128": [
+    "atmospheric",
+    12,
+    0
+  ],
+  "129": [
+    "atmospheric",
+    13,
+    0
+  ],
+  "130": [
+    "atmospheric",
+    14,
+    0
+  ],
+  "131": [
+    "atmospheric",
+    12,
+    1
+  ],
+  "132": [
+    "atmospheric",
+    13,
+    1
+  ],
+  "133": [
+    "atmospheric",
+    14,
+    1
+  ],
+  "134": [
+    "atmospheric",
+    13,
+    3
+  ],
+  "135": [
+    "atmospheric",
+    14,
+    3
+  ],
+  "136": "cloud_small",
+  "137": [
+    "atmospheric",
+    15,
+    3
+  ],
+  "192": {"scene": "question_block", "props": {"contents": "coin"}},
+  "193": {"scene": "question_block", "props": {"contents": "powerup"}},
+  "194": "coin_a",
+  "195": "coin_b",
+
+  "196": {"scene": "block_empty_bg", "props": {"contents": "fireball"}},
+  "197": "axe"
+}

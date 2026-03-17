@@ -1,0 +1,9 @@
+output/images
+extraction/output/
+metatile_reference.png
+metatile_reference_raw.png
+
+__pycache__/
+smb.nes
+
+.DS_Store
