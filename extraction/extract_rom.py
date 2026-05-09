@@ -57,6 +57,7 @@ SYMBOLS = {
     "WORLDNUMBER":          0x075F,
     "AREANUMBER":           0x0760,
     "PRIMARYHARDMODE":      0x076A,
+    "HIDDEN1UPFLAG":        0x075D,
     # ROM data tables
     "VRAM_ADDRTABLE_LOW":   0x805A,
     "VRAM_ADDRTABLE_HIGH":  0x806D,

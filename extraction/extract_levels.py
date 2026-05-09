@@ -23,23 +23,86 @@ ALL_LEVELS = [(w, a) for w in range(1, 9) for a in range(1, 5)]
 
 AREA_TYPE_NAMES = {0: "water", 1: "overworld", 2: "underground", 3: "castle"}
 
-SKIP_STANDALONE = {(1, 3), (2, 3), (4, 3), (7, 3)}
+# These stages are just brief overworld pipe entrances (the transition screen)
+SKIP_STAGES = {(1, 2), (2, 2), (4, 2), (7, 2)}
 
 RENAME_MAP = {
+    (1, 3): "1-2",
     (1, 4): "1-3",
     (1, 5): "1-4",
+    (2, 3): "2-2",
     (2, 4): "2-3",
     (2, 5): "2-4",
+    (4, 3): "4-2",
     (4, 4): "4-3",
     (4, 5): "4-4",
+    (7, 3): "7-2",
     (7, 4): "7-3",
     (7, 5): "7-4",
 }
 
 EXTRA_LEVELS = [(1, 5), (2, 5), (4, 5), (7, 5)]
 
+# Bonus areas A-K: exported as standalone files
+BONUS_AREAS = {
+    "bonus-a": {
+        "description": "Underground coins",
+        "stage": 0xc2, "col_start": 0, "col_end": 32,
+    },
+    "bonus-b": {
+        "description": "Underground coins",
+        "stage": 0xc2, "col_start": 32, "col_end": 64,
+    },
+    "bonus-c": {
+        "description": "Underground coins",
+        "stage": 0xc2, "col_start": 64, "col_end": 96,
+    },
+    "bonus-d": {
+        "description": "Underground coins",
+        "stage": 0xc2, "col_start": 96, "col_end": 128,
+    },
+    "bonus-e": {
+        "description": "Underground coins",
+        "stage": 0xc2, "col_start": 128, "col_end": 160,
+    },
+    "bonus-f": {
+        "description": "Underwater area",
+        "stage": 0x00, "col_start": None, "col_end": None,
+    },
+    "bonus-g": {
+        "description": "Underwater area (smaller platforms)",
+        "stage": 0x02, "col_start": None, "col_end": None,
+    },
+    "bonus-h": {
+        "description": "Cloud area",
+        "stage": 0x2b, "col_start": None, "col_end": None,
+    },
+    "bonus-i": {
+        "description": "Cloud area",
+        "stage": 0x34, "col_start": None, "col_end": None,
+    },
+    "bonus-j": {
+        "description": "Warp to worlds 6, 7, and 8",
+        "stage": 0x2f, "col_start": None, "col_end": None,
+    },
+    "bonus-k": {
+        "description": "Cloud area (smaller platforms)",
+        "stage": 0x34, "col_start": None, "col_end": None,
+    },
+}
+
+# Misc shared areas (extracted from ROM)
+MISC_AREAS = {
+    "misc-underground-transition": {
+        "description": "Underground level transition",
+        "stage": (1, 2), "col_start": None, "col_end": None,
+    },
+}
+
+# The underground end-of-level / flag section is not stored in ROM area data.
+# The game constructs it dynamically at runtime. This is manually defined.
 # fmt: off
-FLAG_SECTION = [
+FLAG_SECTION_GRID = [
     [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,36,0,0,0,0,0,0,0,0,0,0,0,0,128,129,130],
     [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,37,0,128,129,130,0,0,0,0,0,0,0,0,131,132,133],
     [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,37,0,131,132,133,0,0,0,0,0,0,0,0,0,0,0],
@@ -54,38 +117,7 @@ FLAG_SECTION = [
     [84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84],
     [84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84,84],
 ]
-FLAG_SECTION_COLS = 35
 # fmt: on
-
-EXTRA_AREAS_MAP = {
-    "1-1": [("Bonus Room",   0xc2,    0,   32)],
-    "1-2": [
-        ("Underground",  (1, 3), None, None),
-        ("Flag Section", "__FLAG__", None, None, True),
-    ],
-    "2-1": [("Bonus Room",   0xc2,   64,   96)],
-    "2-2": [
-        ("Water Level",  (2, 3), None, None),
-        ("Flag Section", "__FLAG__", None, None, True),
-    ],
-    "4-1": [("Bonus Room",   0xc2,   96,  128)],
-    "4-2": [
-        ("Underground",  (4, 3), None, None),
-        ("Bonus Room",   0xc2,   32,   64),
-        ("Warp Zone",    0x2f,   None, None, True),
-        ("Flag Section", "__FLAG__", None, None, True),
-    ],
-    "6-2": [
-        ("Water Level",  0x00,  None, None),
-        ("Bonus Room",   0xc2,    0,   32),
-    ],
-    "7-1": [("Bonus Room",   0xc2,  128,  160)],
-    "7-2": [
-        ("Water Level",  (7, 3), None, None),
-        ("Flag Section", "__FLAG__", None, None, True),
-    ],
-    "8-4": [("Water Section", 0x02,  None, None)],
-}
 
 
 def _make_mmu(prg_rom):
@@ -132,6 +164,30 @@ def _slice_grid(grid, col_start, col_end):
     return [row[col_start:col_end] for row in grid]
 
 
+def _extract_area(stage, col_start, col_end, prg_rom, chr_rom, sf, nes_palette):
+    """Extract a single area's grid and metadata. Returns (data_dict, mtiles) or None."""
+    try:
+        area_type = _get_area_type_for_stage(stage, prg_rom, sf)
+        level, mtiles = load_level(stage, prg_rom, chr_rom, sf, nes_palette)
+
+        if col_start is not None and col_end is not None:
+            level = level[:, col_start:col_end]
+
+        grid = level.tolist()
+        rows, cols = level.shape
+
+        data = {
+            "area_type": area_type,
+            "area_type_name": AREA_TYPE_NAMES.get(area_type, f"type_{area_type}"),
+            "rows": rows,
+            "cols": cols,
+            "grid": grid,
+        }
+        return data, level, mtiles
+    except Exception as e:
+        return None, None, None, e
+
+
 def extract_all(prg_rom, chr_rom, sf, nes_palette, levels_dir, images_dir=None):
     """Extract all level grids → JSON, optionally render level images.
 
@@ -139,42 +195,12 @@ def extract_all(prg_rom, chr_rom, sf, nes_palette, levels_dir, images_dir=None):
     """
     smblvlextract.sym_file = sf
 
-    source_cache = {}
-
-    def _cache_stage(stage):
-        cache_key = stage if not isinstance(stage, list) else tuple(stage)
-        if cache_key in source_cache:
-            return
-        try:
-            area_type = _get_area_type_for_stage(stage, prg_rom, sf)
-            level, mtiles = load_level(stage, prg_rom, chr_rom, sf, nes_palette)
-            grid = level.tolist()
-            rows, cols = level.shape
-            source_cache[cache_key] = {
-                "area_type": area_type,
-                "area_type_name": AREA_TYPE_NAMES.get(area_type, f"type_{area_type}"),
-                "rows": rows,
-                "cols": cols,
-                "grid": grid,
-                "_level": level,
-                "_mtiles": mtiles,
-            }
-            label = f"0x{stage:02x}" if isinstance(stage, int) else f"{stage[0]}-{stage[1]}"
-            print(f"  source {label}: {AREA_TYPE_NAMES.get(area_type, '?')} — "
-                  f"{cols}x{rows}")
-        except Exception as e:
-            label = f"0x{stage:02x}" if isinstance(stage, int) else f"{stage[0]}-{stage[1]}"
-            print(f"  Skipping source {label}: {e}")
-
-    for level_key, extra_list in EXTRA_AREAS_MAP.items():
-        for entry in extra_list:
-            if entry[1] != "__FLAG__":
-                _cache_stage(entry[1])
-
     results = {}
+
+    # --- Extract main levels ---
+    print("  Extracting levels...")
     for stage in ALL_LEVELS + EXTRA_LEVELS:
-        if stage in SKIP_STANDALONE:
-            print(f"  {stage[0]}-{stage[1]}: skipped (extra area only)")
+        if stage in SKIP_STAGES:
             continue
         key = RENAME_MAP.get(stage, f"{stage[0]}-{stage[1]}")
         try:
@@ -189,85 +215,111 @@ def extract_all(prg_rom, chr_rom, sf, nes_palette, levels_dir, images_dir=None):
         print(f"  {key}: {AREA_TYPE_NAMES.get(area_type, '?')} — {cols}x{rows} "
               f"({len(set(level.flatten()))} unique metatiles)")
 
-        areas = [{
-            "name": "Main",
+        level_data = {
             "area_type": area_type,
             "area_type_name": AREA_TYPE_NAMES.get(area_type, f"type_{area_type}"),
             "rows": rows,
             "cols": cols,
             "grid": grid,
-        }]
+        }
 
-        merged_mtiles = dict(mtiles)
-
-        if key in EXTRA_AREAS_MAP:
-            for entry in EXTRA_AREAS_MAP[key]:
-                area_name, sub_stage = entry[0], entry[1]
-                col_start, col_end = entry[2], entry[3]
-                append_to_main = entry[4] if len(entry) > 4 else False
-
-                if sub_stage == "__FLAG__":
-                    piece = [row[:] for row in FLAG_SECTION]
-                    piece_cols = FLAG_SECTION_COLS
-                else:
-                    cache_key = sub_stage if not isinstance(sub_stage, list) else tuple(sub_stage)
-                    if cache_key not in source_cache:
-                        continue
-                    src = source_cache[cache_key]
-                    if col_start is not None and col_end is not None:
-                        piece = _slice_grid(src["grid"], col_start, col_end)
-                        piece_cols = col_end - col_start
-                    else:
-                        piece = src["grid"]
-                        piece_cols = src["cols"]
-
-                if append_to_main:
-                    main = areas[0]
-                    main["grid"] = [r1 + r2 for r1, r2 in zip(main["grid"], piece)]
-                    main["cols"] += piece_cols
-                    if sub_stage != "__FLAG__":
-                        merged_mtiles.update(src["_mtiles"])
-                    print(f"    + {area_name} appended to Main (now {main['cols']}x{main['rows']})")
-                else:
-                    sub_area_type = src["area_type"] if sub_stage != "__FLAG__" else area_type
-                    sub_area_name = src["area_type_name"] if sub_stage != "__FLAG__" else AREA_TYPE_NAMES.get(area_type)
-                    areas.append({
-                        "name": area_name,
-                        "area_type": sub_area_type,
-                        "area_type_name": sub_area_name,
-                        "rows": src["rows"],
-                        "cols": piece_cols,
-                        "grid": piece,
-                    })
-                    print(f"    + {area_name} ({sub_area_name}, {piece_cols}x{src['rows']})")
-
-                    if images_dir and sub_stage != "__FLAG__":
-                        safe = area_name.lower().replace(" ", "_")
-                        sub_level = src["_level"]
-                        sub_mtiles = src["_mtiles"]
-                        if col_start is not None and col_end is not None:
-                            sub_level = sub_level[:, col_start:col_end]
-                        _save_image(sub_level, sub_mtiles, images_dir / f"{key}_{safe}.png")
-
-        # Render main area image after all appends, filling in any missing tiles
         if images_dir:
-            final_grid = np.array(areas[0]["grid"])
-            missing = set(int(v) for v in final_grid.flatten()) - set(merged_mtiles.keys())
-            if missing:
-                extra = _render_missing_metatiles(
-                    stage, prg_rom, chr_rom, sf, nes_palette, missing)
-                merged_mtiles.update(extra)
-            _save_image(final_grid, merged_mtiles, images_dir / f"{key}.png")
+            _save_image(level, mtiles, images_dir / f"{key}.png")
 
-        results[key] = {"areas": areas}
+        results[key] = level_data
 
+    # --- Extract bonus areas ---
+    print("\n  Extracting bonus areas...")
+    for key, info in BONUS_AREAS.items():
+        stage = info["stage"]
+        col_start, col_end = info["col_start"], info["col_end"]
+        label = f"0x{stage:02x}" if isinstance(stage, int) else str(stage)
+
+        try:
+            area_type = _get_area_type_for_stage(stage, prg_rom, sf)
+            level, mtiles = load_level(stage, prg_rom, chr_rom, sf, nes_palette)
+
+            if col_start is not None and col_end is not None:
+                level = level[:, col_start:col_end]
+
+            grid = level.tolist()
+            rows, cols = level.shape
+            print(f"  {key}: {info['description']} — {cols}x{rows}")
+
+            level_data = {
+                "description": info["description"],
+                "area_type": area_type,
+                "area_type_name": AREA_TYPE_NAMES.get(area_type, f"type_{area_type}"),
+                "rows": rows,
+                "cols": cols,
+                "grid": grid,
+            }
+
+            if images_dir:
+                _save_image(level, mtiles, images_dir / f"{key}.png")
+
+            results[key] = level_data
+
+        except Exception as e:
+            print(f"  {key}: FAILED ({label}) — {e}")
+
+    # --- Extract misc areas ---
+    print("\n  Extracting misc areas...")
+    for key, info in MISC_AREAS.items():
+        stage = info["stage"]
+        col_start, col_end = info["col_start"], info["col_end"]
+        label = str(stage)
+
+        try:
+            area_type = _get_area_type_for_stage(stage, prg_rom, sf)
+            level, mtiles = load_level(stage, prg_rom, chr_rom, sf, nes_palette)
+
+            if col_start is not None and col_end is not None:
+                level = level[:, col_start:col_end]
+
+            grid = level.tolist()
+            rows, cols = level.shape
+            print(f"  {key}: {info['description']} — {cols}x{rows}")
+
+            level_data = {
+                "description": info["description"],
+                "area_type": area_type,
+                "area_type_name": AREA_TYPE_NAMES.get(area_type, f"type_{area_type}"),
+                "rows": rows,
+                "cols": cols,
+                "grid": grid,
+            }
+
+            if images_dir:
+                _save_image(level, mtiles, images_dir / f"{key}.png")
+
+            results[key] = level_data
+
+        except Exception as e:
+            print(f"  {key}: FAILED ({label}) — {e}")
+
+    # Underground end of level (hardcoded — game builds this dynamically)
+    eol_key = "misc-underground-end"
+    eol_rows = len(FLAG_SECTION_GRID)
+    eol_cols = len(FLAG_SECTION_GRID[0])
+    results[eol_key] = {
+        "description": "Underground end of level",
+        "area_type": 1,
+        "area_type_name": "overworld",
+        "rows": eol_rows,
+        "cols": eol_cols,
+        "grid": FLAG_SECTION_GRID,
+    }
+    print(f"  {eol_key}: Underground end of level — {eol_cols}x{eol_rows} (hardcoded)")
+
+    # --- Save all to JSON ---
     levels_dir.mkdir(parents=True, exist_ok=True)
     for key, data in results.items():
         out_path = levels_dir / f"{key}.json"
         with open(out_path, "w") as f:
             json.dump(data, f)
 
-    print(f"\nSaved {len(results)} levels to {levels_dir}/")
+    print(f"\nSaved {len(results)} areas to {levels_dir}/")
     return results
 
 

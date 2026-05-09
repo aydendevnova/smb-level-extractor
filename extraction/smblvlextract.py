@@ -168,6 +168,7 @@ def load_level(stage, prg_rom, chr_rom, sym_file, nes_palette):
     mmu.write(sym_file['ALTENTRANCECONTROL'], 0)
     mmu.write(sym_file['PRIMARYHARDMODE'], 0)
     mmu.write(sym_file['OPERMODE_TASK'], 0)
+    mmu.write(0x075D, 1)  # scenery_hidden_one_up_req
     _execute_subroutine(cpu, sym_file['INITIALIZEAREA'])
 
     # Extract the palette.

@@ -75,20 +75,8 @@ ACTOR_NAMES = {
     62: "koopa_trio_hi",
 }
 
-from .extract_levels import ALL_LEVELS, SKIP_STANDALONE, RENAME_MAP, EXTRA_LEVELS
-
-EXTRA_AREAS_MAP = {
-    "1-1": [("Bonus Room",   0xc2)],
-    "1-2": [("Underground",  (1, 3))],
-    "2-1": [("Bonus Room",   0xc2)],
-    "2-2": [("Water Level",  (2, 3))],
-    "4-1": [("Bonus Room",   0xc2)],
-    "4-2": [("Underground",  (4, 3)), ("Bonus Room", 0xc2)],
-    "6-2": [("Water Level",  0x00), ("Bonus Room", 0xc2)],
-    "7-1": [("Bonus Room",   0xc2)],
-    "7-2": [("Water Level",  (7, 3))],
-    "8-4": [("Water Section", 0x02)],
-}
+from .extract_levels import ALL_LEVELS, RENAME_MAP, EXTRA_LEVELS, \
+    SKIP_STAGES, BONUS_AREAS, MISC_AREAS
 
 
 def _make_mmu(prg_rom):
@@ -186,19 +174,19 @@ def _summarize(entities):
 
 
 def extract_all(prg_rom, sf, levels_dir):
-    """Extract entities for all levels and merge into existing JSON files."""
+    """Extract entities for all levels, bonus areas, and misc areas."""
     smblvlextract.sym_file = sf
 
     total_entities = 0
 
+    # --- Main levels ---
     for stage in ALL_LEVELS + EXTRA_LEVELS:
-        if stage in SKIP_STANDALONE:
+        if stage in SKIP_STAGES:
             continue
         key = RENAME_MAP.get(stage, f"{stage[0]}-{stage[1]}")
 
         level_json_path = levels_dir / f"{key}.json"
         if not level_json_path.exists():
-            print(f"  {key}: level JSON not found, skipping")
             continue
 
         try:
@@ -210,27 +198,66 @@ def extract_all(prg_rom, sf, levels_dir):
         with open(level_json_path) as f:
             level_data = json.load(f)
 
-        level_data["areas"][0]["entities"] = entities
-        count = len(entities)
-
-        if key in EXTRA_AREAS_MAP:
-            for i, (area_name, sub_stage) in enumerate(EXTRA_AREAS_MAP[key]):
-                area_idx = i + 1
-                try:
-                    sub_entities = extract_actor_data(sub_stage, prg_rom, sf)
-                except Exception as e:
-                    print(f"    + {area_name}: ERROR — {e}")
-                    continue
-                if area_idx < len(level_data["areas"]):
-                    level_data["areas"][area_idx]["entities"] = sub_entities
-                    count += len(sub_entities)
-                    if sub_entities:
-                        print(f"    + {area_name}: {len(sub_entities)} entities")
-
-        total_entities += count
-        print(f"  {key}: {count} entities — {_summarize(entities)}")
+        level_data["entities"] = entities
+        total_entities += len(entities)
+        print(f"  {key}: {len(entities)} entities — {_summarize(entities)}")
 
         with open(level_json_path, "w") as f:
             json.dump(level_data, f)
 
-    print(f"\nExtracted {total_entities} entities across all levels.")
+    # --- Bonus areas ---
+    for key, info in BONUS_AREAS.items():
+        level_json_path = levels_dir / f"{key}.json"
+        if not level_json_path.exists():
+            continue
+
+        try:
+            entities = extract_actor_data(info["stage"], prg_rom, sf)
+        except Exception as e:
+            print(f"  {key}: ERROR — {e}")
+            continue
+
+        with open(level_json_path) as f:
+            level_data = json.load(f)
+
+        level_data["entities"] = entities
+        total_entities += len(entities)
+        if entities:
+            print(f"  {key}: {len(entities)} entities — {_summarize(entities)}")
+
+        with open(level_json_path, "w") as f:
+            json.dump(level_data, f)
+
+    # --- Misc areas ---
+    for key, info in MISC_AREAS.items():
+        level_json_path = levels_dir / f"{key}.json"
+        if not level_json_path.exists():
+            continue
+
+        try:
+            entities = extract_actor_data(info["stage"], prg_rom, sf)
+        except Exception as e:
+            print(f"  {key}: ERROR — {e}")
+            continue
+
+        with open(level_json_path) as f:
+            level_data = json.load(f)
+
+        level_data["entities"] = entities
+        total_entities += len(entities)
+        if entities:
+            print(f"  {key}: {len(entities)} entities — {_summarize(entities)}")
+
+        with open(level_json_path, "w") as f:
+            json.dump(level_data, f)
+
+    # Underground EOL has no entities (hardcoded area)
+    eol_path = levels_dir / "misc-underground-end.json"
+    if eol_path.exists():
+        with open(eol_path) as f:
+            eol_data = json.load(f)
+        eol_data["entities"] = []
+        with open(eol_path, "w") as f:
+            json.dump(eol_data, f)
+
+    print(f"\nExtracted {total_entities} entities across all areas.")
